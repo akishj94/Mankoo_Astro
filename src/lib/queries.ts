@@ -787,30 +787,10 @@ export const productBySlugQuery = `*[
     }
   },
 
-  // Block 9: Technical specifications
-  specifications {
+ // Block 9: Technical specifications
+specifications {
   heading,
-  subtitle,
-  capacities[] {
-    _key,
-    modelName,
-    keySpecifications[] {
-      _key,
-      label,
-      unit,
-      value
-    },
-    specificationGroups[] {
-      _key,
-      title,
-      specifications[] {
-        _key,
-        label,
-        unit,
-        value
-      }
-    }
-  }
+  content
 },
 
   // Block 10: Downloads

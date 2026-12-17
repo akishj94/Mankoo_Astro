@@ -1,6 +1,8 @@
 
 import { defineField, defineType } from "sanity";
 
+// Previous specification row structure retained for reference.
+/*
 const specificationRow = {
   type: "object" as const,
   name: "technicalSpecificationRow",
@@ -48,6 +50,7 @@ const specificationRow = {
     },
   },
 };
+*/
 
 export const productSpecifications = defineType({
   name: "productSpecifications",
@@ -61,11 +64,18 @@ export const productSpecifications = defineType({
       initialValue: "Technical Specifications",
       validation: (Rule) => Rule.required(),
     }),
+
+    // Subtitle input no longer required.
+    /*
     defineField({
       name: "subtitle",
       title: "Subtitle",
       type: "string",
     }),
+    */
+
+    // Previous Models and structured specification inputs retained.
+    /*
     defineField({
       name: "capacities",
       title: "Models",
@@ -73,85 +83,30 @@ export const productSpecifications = defineType({
       type: "array",
       validation: (Rule) => Rule.required().min(1),
       of: [
-        {
-          type: "object",
-          name: "modelConfiguration",
-          title: "Model",
-          fields: [
-            defineField({
-              name: "modelName",
-              title: "Model Name",
-              type: "string",
-              description:
-                'Unique model name displayed in the dropdown, e.g. "100 T".',
-              validation: (Rule) => Rule.required(),
-            }),
-            defineField({
-              name: "keySpecifications",
-              title: "Key Specifications",
-              type: "array",
-              of: [
-                {
-                  ...specificationRow,
-                  name: "keyTechnicalSpecificationRow",
-                  title: "Key Specification",
-                },
-              ],
-            }),
-            defineField({
-              name: "specificationGroups",
-              title: "Full Specification Groups",
-              type: "array",
-              of: [
-                {
-                  type: "object",
-                  name: "technicalSpecificationGroup",
-                  title: "Specification Group",
-                  fields: [
-                    defineField({
-                      name: "title",
-                      title: "Group Heading",
-                      type: "string",
-                      description:
-                        "Enter a custom heading for this specification category.",
-                      validation: (Rule) => Rule.required(),
-                    }),
-                    defineField({
-                      name: "specifications",
-                      title: "Specification Rows",
-                      type: "array",
-                      of: [specificationRow],
-                    }),
-                  ],
-                  preview: {
-                    select: { title: "title" },
-                    prepare({ title }) {
-                      return { title: title || "Specification Group" };
-                    },
-                  },
-                },
-              ],
-            }),
-          ],
-          preview: {
-            select: { title: "modelName" },
-            prepare({ title }) {
-              return { title: title || "New Model" };
-            },
-          },
-        },
+        // Previous model configuration structure goes here.
       ],
+    }),
+    */
+
+    // New single input field for technical specifications.
+    defineField({
+      name: "content",
+      title: "Specifications",
+      type: "text",
+      rows: 15,
+      description:
+        "Enter technical specifications using HTML table markup.",
     }),
   ],
   preview: {
     select: {
       title: "heading",
-      subtitle: "subtitle",
+      // subtitle: "subtitle",
     },
-    prepare({ title, subtitle }) {
+    prepare({ title }) {
       return {
         title: title || "Technical Specifications",
-        subtitle,
+        // subtitle,
       };
     },
   },

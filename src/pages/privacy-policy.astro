@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { PortableText } from "@portabletext/astro";
+import { sanityClient } from "sanity:client";
+import { privacyPolicyQuery } from "../lib/queries";
+
+const page = await sanityClient.fetch(privacyPolicyQuery);
+
+const privacyContent = page?.sections?.find(
+  (section) => section._type === "richTextSection"
+);
+
+if (!page) {
+  return Astro.redirect("/");
+}
+
+const seoTitle = page.seo?.metaTitle || page.title;
+const seoDescription =
+  page.seo?.metaDescription || page.excerpt || "";
+
+const seoKeywords = page.seo?.metaKeywords || "";
+const canonical =
+  page.seo?.canonicalUrl || "/privacy-policy";
+---
+
+<Layout
+  title={seoTitle}
+  description={seoDescription}
+  canonical={canonical}
+  metaKeywords={seoKeywords}
+>
+  <article class="text-white">
+
+    {/* Page Header */}
+    <header
+      data-page-intro
+      class="border-b-2 border-[#242B3C]"
+    >
+      <div
+        class="container mx-auto max-w-3xl pb-[clamp(2.5rem,3.5vw,3rem)] pt-[calc(var(--header-height)+clamp(2.5rem,5vw,5rem))]"
+      >
+        <div class="max-w-4xl">
+
+          <h1
+            class="text-[clamp(30px,4vw,56.5px)] font-normal leading-[1.08] tracking-tight"
+          >
+            {page.title}
+          </h1>         
+
+        </div>
+      </div>
+    </header>
+
+    {/* Page Content */}
+    <div class="container py-12 md:py-20">
+      <div
+        class="prose prose-invert prose-lg mx-auto max-w-3xl
+          prose-headings:tracking-tight
+          prose-a:text-accent prose-a:underline
+          prose-img:my-10 prose-img:h-auto prose-img:w-full
+          prose-blockquote:border-l-accent
+          prose-blockquote:text-white/70"
+      >
+         {privacyContent && (
+          <PortableText value={privacyContent.content} />
+        )}
+      </div>
+    </div>
+
+  </article>
+
+  <div class="border-b border-white/10"></div>
+</Layout>

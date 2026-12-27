@@ -33,6 +33,27 @@ const sortedColumns = [
   ...columns.filter((column: any) => column.menuType !== "social"),
   ...columns.filter((column: any) => column.menuType === "social"),
 ];
+const groupedColumns = Object.values(
+  sortedColumns.reduce((groups: any, column: any) => {
+    const key = column.title;
+
+    if (!groups[key]) {
+      groups[key] = {
+        ...column,
+        links: [],
+      };
+    }
+
+    const links =
+      column.menuType === "social"
+        ? socialLinks.map(getSocialLink)
+        : (column.links ?? []).map((item: any) => item.link);
+
+    groups[key].links.push(...links);
+
+    return groups;
+  }, {})
+);
 ---
 <footer class="text-white">
   <div class="container py-12 md:py-16">
@@ -88,51 +109,52 @@ const sortedColumns = [
       </div>
 
       <!-- Footer Navigation -->
-      {columns.length > 0 && (
-        <div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:ml-auto lg:flex lg:gap-x-16">
-          {sortedColumns.map((column: any) => {
-            const isSocialMenu = column.menuType === "social";
+      
+      {groupedColumns.length > 0 && (
+          <div class="grid gap-x-8 gap-y-10 lg:grid-cols-3 xl:ml-auto lg:flex lg:gap-x-16 xl:min-w-[60%] lg:justify-between">
+            {groupedColumns.map((column: any) => {
+              const hasDuplicateTitle = sortedColumns.filter(
+                (item: any) => item.title === column.title
+              ).length > 1;
 
-            const links = isSocialMenu
-              ? socialLinks
-              : (column.links ?? []);
+              const links = column.links.filter(
+                (link: any) => link?.label
+              );
 
-            if (!links.length) return null;
+              if (!links.length) return null;
 
-            return (
-              <nav
-                aria-label={column.title}
-                class="lg:w-40"
-              >
-                <h2 class="text-xs uppercase tracking-[0.18em] text-white/40">
-                  {column.title}
-                </h2>
+              return (
+                <nav
+                  aria-label={column.title}
+                >
+                  <h2 class="text-xs uppercase tracking-[0.18em] text-white/40">
+                    {column.title}
+                  </h2>
 
-                <ul class="mt-6 space-y-2 text-sm">
-                  {links.map((link: any) => {
-                      const sanityLink = isSocialMenu
-                        ? getSocialLink(link)
-                        : link.link;
-
-                      if (!sanityLink?.label) return null;
-
-                      return (
-                        <li>
-                          <SanityLink
-                            link={sanityLink}
-                            class="inline-block transition-colors hover:text-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                          >
-                            {sanityLink.label}
-                          </SanityLink>
-                        </li>
-                      );
-                    })}
-                </ul>
-              </nav>
-            );
-          })}
-        </div>
-      )}
+                  <ul
+                    class:list={[
+                      "mt-6 text-sm",
+                      hasDuplicateTitle
+                        ? "grid sm:grid-cols-2 gap-x-12 gap-y-2"
+                        : "space-y-2"
+                    ]}
+                  >
+                    {links.map((link: any) => (
+                      <li>
+                        <SanityLink
+                          link={link}
+                          class="inline-block transition-colors hover:text-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        >
+                          {link.label}
+                        </SanityLink>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              );
+            })}
+          </div>
+        )}
     </div>
   </div>
 

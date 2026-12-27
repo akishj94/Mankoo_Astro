@@ -1043,3 +1043,34 @@ export const allBlogSlugsQuery = `*[
 ] {
   "slug": slug.current
 }`;
+
+export const privacyPolicyQuery = `*[
+  _type == "page" &&
+  slug.current in ["privacy-policy", "privacypolicy", "terms", "termsconditions", "privacy_policy"]
+][0] {
+  title,
+  "slug": slug.current,
+
+  sections[] {
+    _key,
+    _type,
+    _type == "richTextSection" => {
+      heading,
+      content
+    }
+  },
+
+  seo {
+    metaTitle,
+    metaDescription,
+    metaKeywords,
+    ogTitle,
+    ogDescription,
+    ogImage {
+      alt,
+      "url": asset->url
+    },
+    canonicalUrl,
+    noIndex
+  }
+}`;

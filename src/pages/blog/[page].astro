@@ -1,14 +1,13 @@
-
 ---
-import Layout from "../../../layouts/Layout.astro";
-import Pagination from "../../../components/blocks/Pagination.astro";
+import Layout from "../../layouts/Layout.astro";
+import Pagination from "../../components/blocks/Pagination.astro";
 import { sanityClient } from "sanity:client";
 
 import {
   blogListingPageQuery,
   blogPostsCountQuery,
   paginatedBlogPostsQuery,
-} from "../../../lib/queries";
+} from "../../lib/queries";
 
 const DEFAULT_BLOG_POSTS_PER_PAGE = 6;
 

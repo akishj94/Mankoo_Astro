@@ -34,7 +34,7 @@ export function getInternalUrl(
 
   switch (ref._type) {
     case "product":
-      return `/product/${slug}`;
+      return `/machine/${slug}`;
 
     case "post":
       return `/blog/${slug}`;

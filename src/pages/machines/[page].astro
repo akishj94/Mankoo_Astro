@@ -9,10 +9,11 @@ import {
   paginatedProductsQuery,
 } from "../../lib/queries";
 
-const DEFAULT_PRODUCTS_PER_PAGE = 12;
+
 
 // Generate static pagination routes.
 export async function getStaticPaths() {
+  const DEFAULT_PRODUCTS_PER_PAGE = 12;
   const [listingPage, totalProducts] = await Promise.all([
     sanityClient.fetch(productsListingPageQuery),
     sanityClient.fetch<number>(productsCountQuery),
@@ -79,13 +80,13 @@ const seoDescription =
 
 const seoKeywords = listingPage?.seo?.metaKeywords || "";
 
-const canonical = `/products/page/${currentPage}`;
+const canonical = `/machines/page/${currentPage}`;
 
 const listingDescription = listingPage?.listingDescription;
 const eyebrow = "Machines";
 
 const pageUrl = (target: number) =>
-  target <= 1 ? "/products" : `/products/${target}`;
+  target <= 1 ? "/machines" : `/machines/${target}`;
 ---
 
 <Layout
@@ -139,7 +140,7 @@ const pageUrl = (target: number) =>
         {pageProducts.map((product) => (
           <div class="group">
             <a
-              href={`/product/${product.slug}`}
+              href={`/machine/${product.slug}`}
               class="group/post block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               aria-label={`View ${product.name}`}
             >

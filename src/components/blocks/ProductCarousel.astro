@@ -51,7 +51,7 @@ const selectedProducts = products.filter(
         </div>
 
         <a
-          href="/products/"
+          href="/machines/"
           class="group/view-all inline-flex shrink-0 items-center gap-2 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
           View all
@@ -64,7 +64,7 @@ const selectedProducts = products.filter(
             {selectedProducts.map((product) => (
               <div class="swiper-slide">
                 <a
-                  href={`/product/${product.slug}/`}
+                  href={`/machine/${product.slug}/`}
                   class="group/slide flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 >
                   <div class="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100">

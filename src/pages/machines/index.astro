@@ -53,13 +53,13 @@ const seoDescription =
 const seoKeywords = listingPage?.seo?.metaKeywords || "";
 
 const canonical =
-  listingPage?.seo?.canonicalUrl || "/products";
+  listingPage?.seo?.canonicalUrl || "/machines";
 
 const listingDescription = listingPage?.listingDescription;
 const eyebrow = "Machines";
 
 const pageUrl = (target: number) =>
-  target <= 1 ? "/products" : `/products/${target}`;
+  target <= 1 ? "/machines" : `/machines/${target}`;
 ---
 
 <Layout
@@ -124,7 +124,7 @@ const pageUrl = (target: number) =>
             {pageProducts.map((product) => (
               <div class="group">
                 <a
-                  href={`/product/${product.slug}`}
+                  href={`/machine/${product.slug}`}
                   class="group/post block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   aria-label={`View ${product.name}`}
                 >
